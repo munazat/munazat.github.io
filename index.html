@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..800,50&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Noto+Nastaliq+Urdu:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..800,50&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js"}}</script>
 <script type="module" src="main.js"></script>
@@ -32,6 +32,7 @@
     <span>Munaza Tariq</span>
   </a>
   <nav aria-label="Sections">
+    <a href="#skills">Skills</a>
     <a href="#work">Work</a>
     <a href="#numbers">Numbers</a>
     <a href="#more">More</a>
@@ -53,10 +54,10 @@
       <span style="--x:86%;--y:58%;--d:.4">Rs 1,200.00</span>
       <span style="--x:62%;--y:78%;--d:.15">NULL</span>
       <span style="--x:91%;--y:14%;--d:.3">N/A</span>
-      <span style="--x:52%;--y:52%;--d:.5">kya haal hai</span>
+      <span style="--x:52%;--y:52%;--d:.5">TODO: clean</span>
       <span style="--x:70%;--y:90%;--d:.35">03/04/11?</span>
       <span style="--x:94%;--y:80%;--d:.2">£7.1k ??</span>
-      <span class="urdu" style="--x:80%;--y:44%;--d:.45">خبریں</span>
+      <span style="--x:80%;--y:44%;--d:.45">NaN</span>
     </div>
 
     <div class="hero-copy">
@@ -66,10 +67,10 @@
         <span class="line"><em>messy,</em> real-life</span>
         <span class="line">data.</span>
       </h1>
-      <p class="lede">I'm an AI engineer working across machine learning, NLP and LLMs, data science and full-stack apps. I like data that is messy and results that hold up, and I publish where my models fail too.</p>
+      <p class="lede">I'm an AI engineer working across machine learning, NLP and LLMs, data science and full-stack apps. I take models from raw, messy data to products people can actually use.</p>
       <div class="hero-actions">
         <a class="btn btn-ink" href="#work">See the work</a>
-        <a class="btn btn-ghost" href="https://stake-to-bloom.munaxa-tm.workers.dev/demo" target="_blank" rel="noopener">Try BloomStake live ↗</a>
+        <a class="btn btn-ghost" href="#skills">My skills</a>
       </div>
       <p class="scroll-cue" aria-hidden="true"><span></span> Scroll to bring order to the noise</p>
     </div>
@@ -95,7 +96,7 @@
     <article class="pillar reveal">
       <span class="pill-num">02</span>
       <h2>NLP &amp; LLMs</h2>
-      <p>Fine-tuned multilingual models, retrieval and Transformers written from scratch, in English, Urdu and Roman Urdu. See the <a href="https://github.com/munazat/Urdu_News_Neural_NLP_Pipeline">Urdu NLP pipeline</a> and the <a href="https://github.com/munazat/review-explainer-rag">review explainer</a>.</p>
+      <p>Fine-tuned multilingual models, retrieval systems (RAG) and Transformers written from scratch. See the <a href="https://github.com/munazat/Urdu_News_Neural_NLP_Pipeline">Urdu NLP pipeline</a> and the <a href="https://github.com/munazat/review-explainer-rag">review explainer</a>.</p>
     </article>
     <article class="pillar reveal">
       <span class="pill-num">03</span>
@@ -110,12 +111,19 @@
   </div>
 </section>
 
+<!-- ═══════════ Skills ═══════════ -->
+<section class="skills wrap" id="skills" aria-labelledby="skills-title">
+  <p class="kicker reveal">Skills</p>
+  <h2 id="skills-title" class="reveal">From raw data<br>to a <em>working product.</em></h2>
+  <div class="skill-grid" id="skill-grid"></div>
+</section>
+
 <!-- ═══════════ Projects: pinned horizontal gallery ═══════════ -->
 <section class="work" id="work" aria-labelledby="work-title">
   <div class="work-pin">
     <div class="work-head wrap">
       <p class="kicker">Selected work</p>
-      <h2 id="work-title">Six projects, each with<br>a number <em>and</em> a weakness.</h2>
+      <h2 id="work-title">Six projects, each with<br>a number <em>you can check.</em></h2>
       <p class="work-count" aria-hidden="true"><span id="work-index">01</span> / 06</p>
     </div>
     <div class="track" id="track"></div>
@@ -130,14 +138,14 @@
   </div>
   <p class="kicker reveal">Check my numbers</p>
   <h2 id="numbers-title" class="reveal">Every claim comes<br>with a <em>receipt.</em></h2>
-  <p class="section-lede reveal">Each result links to the file it comes from. The pink line is what I would tell you in a meeting anyway.</p>
+  <p class="section-lede reveal">Each result links to the file it comes from.</p>
   <div class="receipts" id="receipts"></div>
 </section>
 
 <!-- ═══════════ More work ═══════════ -->
 <section class="more wrap" id="more" aria-labelledby="more-title">
   <p class="kicker reveal">More work</p>
-  <h2 id="more-title" class="reveal">Coursework I'd still<br>show <em>a client.</em></h2>
+  <h2 id="more-title" class="reveal">More projects<br>worth <em>a look.</em></h2>
   <div class="more-grid" id="more-grid"></div>
 </section>
 
@@ -152,7 +160,6 @@
   <div class="contact-card reveal">
     <div class="contact-art" aria-hidden="true">
       <svg viewBox="0 0 220 220" class="spin-slow"><use href="#rosette-big"/></svg>
-      <p class="urdu-name" lang="ur">منزہ</p>
     </div>
     <div class="contact-copy">
       <p class="kicker">Say hello</p>

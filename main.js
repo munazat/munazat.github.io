@@ -13,7 +13,6 @@ const PROJECTS = [
     title: "Ecommerce Intelligence Hub",
     text: "Upload a shop's order export, confirm the totals match, and see every customer scored for churn risk and 90-day value, with a contact list that only includes people worth the cost of a message.",
     stat: ["0.77–1.11×", "predicted ÷ actual 90-day revenue on a second real shop it never saw, at 4 dates"],
-    short: "The £7.1k campaign profit assumes 15% of at-risk and 5% of lapsed customers come back. Only a real campaign can confirm that.",
     links: [["Code", GH + "Ecommerce-Intelligence-Hub"], ["Landing page", "https://munazat.github.io/Ecommerce-Intelligence-Hub/"], ["Sample brief (PDF)", GH + "Ecommerce-Intelligence-Hub/blob/main/reports/executive_summary_reference.pdf"]],
   },
   {
@@ -21,7 +20,6 @@ const PROJECTS = [
     title: "UrduStack",
     text: "Scores a message for scams or abuse in Roman Urdu, Urdu script and English, even when the words are disguised, and shows which phrases drove the score. A 4.5 MB adapter on an open model, no paid API.",
     stat: ["89.7%", "of 107 hand-written messages scored correctly (96 / 107), recall 82.2%"],
-    short: "A small set written by our own team and partly used for tuning. It missed 8 bad messages and wrongly flagged 3 good ones.",
     links: [["Code", GH + "UrduStack"], ["Technical report (PDF)", GH + "UrduStack/blob/main/docs/report/UrduStack_Technical_Report.pdf"]],
   },
   {
@@ -29,7 +27,6 @@ const PROJECTS = [
     title: "BloomStake",
     text: "Bet on your own habit for seven days. Upload proof each day: Gemini reads it, fixed rules decide, and a garden grows. The AI has no tools and no access to money.",
     stat: ["90 s", "guided demo with simulated players, no sign-up and no PayPal account needed"],
-    short: "Test money only. Orders and captures run live in the PayPal sandbox; payouts and refunds are tested in code, not yet run live.",
     links: [["Live demo", "https://stake-to-bloom.munaxa-tm.workers.dev/demo"], ["Audit page", "https://stake-to-bloom.munaxa-tm.workers.dev/audit"], ["Code", GH + "Stake-To-Bloom"]],
   },
   {
@@ -37,7 +34,6 @@ const PROJECTS = [
     title: "Accessibility Agent",
     text: "Crawls a website, finds what blocks screen-reader, keyboard and low-vision users, writes a fix, applies it in a real browser, then measures it again before keeping it.",
     stat: ["4.5 : 1", "contrast reached by calculation, not by guessing; a failed fix goes back for up to 3 retries"],
-    short: "Covers five WCAG rules so far, and there is no labelled set of pages yet, so how many problems it misses is unmeasured.",
     links: [["Code", GH + "Autonomous-WCAG-Accessibility-Audit-Agent"]],
   },
   {
@@ -45,7 +41,6 @@ const PROJECTS = [
     title: "CongestAgent",
     text: "Tells a jammed network link from a lossy one using live telemetry, and moves traffic to a free path only when moving helps.",
     stat: ["295 → 45 ms", "mean round-trip time, static path against CongestAgent, 3 lab trials; switch in about 2.4 s"],
-    short: "A simple fixed 100 ms rule did almost as well (45.7 ms), so this does not show an advantage for machine learning.",
     links: [["Code", GH + "CongestAgent"], ["Trial results", GH + "CongestAgent/blob/main/results/repeat_trials/repeat_trials_summary.json"]],
   },
   {
@@ -53,20 +48,18 @@ const PROJECTS = [
     title: "Pneumonia X-ray model",
     text: "A Vision Transformer that flags pneumonia on chest X-rays while training only its last two blocks: about 14 million weights instead of 86 million.",
     stat: ["94.9%", "of pneumonia cases caught on the 624-image test set (370 / 390)"],
-    short: "89.9% accuracy overall, and 43 of 234 healthy scans wrongly flagged. Research only, not for diagnosis.",
     links: [["Code", GH + "Efficient-Pneumonia-Detection-Using-Vision-Transformer"], ["Results file", GH + "Efficient-Pneumonia-Detection-Using-Vision-Transformer/blob/main/results/improved_metrics.json"]],
   },
 ];
 
 const RECEIPTS = [
-  { p: "Intelligence Hub", h: "Revenue on a shop it never saw", big: "0.77–1.11×", what: "Predicted ÷ actual 90-day revenue on CDNOW, a second real retailer, at 4 cut-off dates.", src: "Ecommerce-Intelligence-Hub/blob/main/reports/transfer_cdnow.json", catch: "Campaign profit still rests on an assumed save rate." },
-  { p: "Intelligence Hub", h: "Who will stop buying", big: 0.639, dec: 3, what: "Churn PR-AUC on 4 later test months, against 0.469 for a simple recency rule.", src: "Ecommerce-Intelligence-Hub/blob/main/reports/models.json", catch: "Logistic regression and BG/NBD are just as good." },
-  { p: "UrduStack", h: "Scams in mixed Urdu and English", big: 89.7, dec: 1, suf: "%", what: "96 of 107 messages right. Precision 92.5%, recall 82.2%, threshold 0.4.", src: "UrduStack/blob/main/tests/eval_metrics_full_t0.4.json", catch: "Written by our team and partly used for tuning." },
-  { p: "CongestAgent", h: "Delay under congestion", big: 44.53, dec: 2, suf: " ms", what: "Mean round-trip time after rerouting, against 294.77 ms on the static path. 3 paired trials.", src: "CongestAgent/blob/main/results/repeat_trials/repeat_trials_summary.json", catch: "A fixed 100 ms rule got 45.72 ms." },
-  { p: "Pneumonia model", h: "Pneumonia cases caught", big: 94.9, dec: 1, suf: "%", what: "370 of 390 pneumonia X-rays flagged while training 84% fewer weights.", src: "Efficient-Pneumonia-Detection-Using-Vision-Transformer/blob/main/results/improved_metrics.json", catch: "Specificity drops to 81.6%: 43 healthy scans flagged." },
-  { p: "Urdu NLP", h: "Grammar tagging, built from scratch", big: 91.9, dec: 1, suf: "%", what: "Part-of-speech accuracy of a BiLSTM-CRF on BBC Urdu news. Name finding F1 0.92.", src: "Urdu_News_Neural_NLP_Pipeline/blob/main/notebook.ipynb", catch: "75 test sentences with silver labels; the topic model only reached 55.6%." },
-  { p: "Drone simulator", h: "Deliveries in the test run", big: "3 / 3", what: "Completed, 0 failed, 0 delayed, with a no-fly zone switched on at step 11.", src: "Autonomous-Drone-Simulation_AI-Pipeline/blob/master/results/simulation_log.txt", catch: "The fault detector learned from 2,000 synthetic samples." },
-  { p: "BloomStake", h: "Real money moved", big: "$0", what: "Every payment runs on the PayPal sandbox; real order and capture IDs are listed publicly.", src: "https://stake-to-bloom.munaxa-tm.workers.dev/audit", srcLabel: "stake-to-bloom…/audit", catch: "Payouts and refunds are not yet run live." },
+  { p: "Intelligence Hub", h: "Revenue on a shop it never saw", big: "0.77–1.11×", what: "Predicted ÷ actual 90-day revenue on CDNOW, a second real retailer, at 4 cut-off dates.", src: "Ecommerce-Intelligence-Hub/blob/main/reports/transfer_cdnow.json" },
+  { p: "Intelligence Hub", h: "Who will stop buying", big: 0.639, dec: 3, what: "Churn PR-AUC on 4 later test months, against 0.469 for a simple recency rule.", src: "Ecommerce-Intelligence-Hub/blob/main/reports/models.json" },
+  { p: "UrduStack", h: "Scams in mixed Urdu and English", big: 89.7, dec: 1, suf: "%", what: "96 of 107 messages right. Precision 92.5%, recall 82.2%, threshold 0.4.", src: "UrduStack/blob/main/tests/eval_metrics_full_t0.4.json" },
+  { p: "CongestAgent", h: "Delay under congestion", big: 44.53, dec: 2, suf: " ms", what: "Mean round-trip time after rerouting, against 294.77 ms on the static path. 3 paired trials.", src: "CongestAgent/blob/main/results/repeat_trials/repeat_trials_summary.json" },
+  { p: "Pneumonia model", h: "Pneumonia cases caught", big: 94.9, dec: 1, suf: "%", what: "370 of 390 pneumonia X-rays flagged while training 84% fewer weights.", src: "Efficient-Pneumonia-Detection-Using-Vision-Transformer/blob/main/results/improved_metrics.json" },
+  { p: "Urdu NLP", h: "Grammar tagging, built from scratch", big: 91.9, dec: 1, suf: "%", what: "Part-of-speech accuracy of a BiLSTM-CRF on BBC Urdu news. Name finding F1 0.92.", src: "Urdu_News_Neural_NLP_Pipeline/blob/main/notebook.ipynb" },
+  { p: "Drone simulator", h: "Deliveries in the test run", big: "3 / 3", what: "Completed, 0 failed, 0 delayed, with a no-fly zone switched on at step 11.", src: "Autonomous-Drone-Simulation_AI-Pipeline/blob/master/results/simulation_log.txt" },
 ];
 
 const MORE = [
@@ -76,6 +69,14 @@ const MORE = [
   { card: "card-drone.svg", h: "Drone delivery simulator", p: "A* routes around no-fly zones, a genetic-algorithm fleet picker and a 20-step simulation, built by a team of four.", url: GH + "Autonomous-Drone-Simulation_AI-Pipeline" },
   { card: "card-notes.svg", h: "Meeting notes tool", p: "Turns calendar events and rough notes into decisions and to-dos, with a demo mode that needs no keys.", url: GH + "AI-Integrated-Scheduling-Notes-Tool" },
   { card: "card-events-db.svg", h: "Event management platform", p: "Registrations, sponsors, accommodation and payments on Node.js and MySQL, with transactions and joined reports.", url: GH + "Database-Project-Fullstack-Event-Management-System-Nodejs" },
+];
+
+const SKILLS = [
+  { h: "Machine learning & deep learning", c: "#E3DAFB", items: ["PyTorch", "scikit-learn", "LightGBM", "Vision Transformers", "BiLSTM-CRF", "Survival analysis", "Forecasting", "Optuna", "MLflow"] },
+  { h: "NLP & LLMs", c: "#FBDCE5", items: ["Hugging Face Transformers", "LoRA fine-tuning (PEFT)", "Sentence embeddings", "RAG", "FAISS", "ChromaDB", "LangChain", "Gemini & OpenAI APIs"] },
+  { h: "Data science & analytics", c: "#D8F0E6", items: ["pandas", "NumPy", "SQL", "DuckDB", "statsmodels", "Data validation", "Segmentation", "Churn & lifetime value", "Plotly", "Matplotlib", "Seaborn"] },
+  { h: "AI agents & automation", c: "#FFEDC7", items: ["LangGraph", "Tool use", "Self-checking loops", "Playwright", "Streamlit apps"] },
+  { h: "Software engineering", c: "#DCEBFA", items: ["Python", "TypeScript", "FastAPI", "React", "Next.js", "NestJS", "Node.js", "Express", "Supabase", "MySQL", "Tailwind", "Docker", "pytest", "Vitest"] },
 ];
 
 const TOOLS = ["Python", "PyTorch", "Hugging Face", "LightGBM", "DuckDB", "FastAPI", "LangGraph", "Streamlit", "TypeScript", "React", "Docker", "scikit-learn", "Playwright", "Supabase"];
@@ -98,7 +99,6 @@ PROJECTS.forEach((p, i) => {
       <h3>${p.title}</h3>
       <p>${p.text}</p>
       <div class="stat"><b>${p.stat[0]}</b><span>${p.stat[1]}</span></div>
-      <p class="short"><strong>Where it falls short.</strong> ${p.short}</p>
       <div class="links">${p.links.map(([l, u]) => `<a href="${u}" target="_blank" rel="noopener">${l} ↗</a>`).join("")}</div>
     </div>`;
   track.appendChild(a);
@@ -111,16 +111,22 @@ RECEIPTS.forEach((r, i) => {
   const big = typeof r.big === "number"
     ? `<span data-count="${r.big}" data-dec="${r.dec}">${(0).toFixed(r.dec)}</span><small>${r.suf || ""}</small>`
     : r.big;
-  const d = el("article", { class: "receipt reveal", style: `--r:${[-1.6, 1.2, -.8, 1.8, -1.2, .9, -1.9, 1.4][i]}deg;transition-delay:${(i % 4) * 70}ms` });
+  const d = el("article", { class: "receipt reveal", style: `--r:${[-1.6, 1.2, -.8, 1.8, -1.2, .9, -1.9][i]}deg;transition-delay:${(i % 4) * 70}ms` });
   d.innerHTML = `
     <div class="r-head"><span>${r.p}</span><span>#${String(i + 1).padStart(3, "0")}</span></div>
     <h3>${r.h}</h3>
     <p class="big">${big}</p>
     <p class="what">${r.what}</p>
     <span class="src">SOURCE → <a href="${url}" target="_blank" rel="noopener">${label}</a></span>
-    <p class="catch">✕ ${r.catch}</p>
     <div class="barcode" aria-hidden="true"></div>`;
   receipts.appendChild(d);
+});
+
+const sk = $("#skill-grid");
+SKILLS.forEach((g, i) => {
+  const d = el("article", { class: "skill reveal", style: `--bg:${g.c};transition-delay:${(i % 3) * 80}ms` });
+  d.innerHTML = `<h3>${g.h}</h3><ul>${g.items.map(t => `<li>${t}</li>`).join("")}</ul>`;
+  sk.appendChild(d);
 });
 
 const grid = $("#more-grid");

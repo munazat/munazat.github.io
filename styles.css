@@ -21,7 +21,6 @@
   --serif: "Fraunces", Georgia, serif;
   --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
-  --urdu: "Noto Nastaliq Urdu", serif;
   --ease: cubic-bezier(.2, .7, .1, 1);
 }
 
@@ -128,7 +127,6 @@ em { font-style: italic; font-weight: 600; color: var(--crimson); }
   opacity: calc(1 - var(--t, 0) * 1.6); filter: blur(calc(var(--t, 0) * 6px));
   animation: drift 6s calc(var(--d) * -10s) ease-in-out infinite alternate;
 }
-.noise-tags .urdu { font: 500 1rem/2 var(--urdu); }
 @keyframes drift { to { margin-top: -14px; margin-left: 10px; } }
 @media (max-width: 860px) { .noise-tags span:nth-child(n+5) { display: none; } .noise-tags span { top: calc(var(--y) * .42 + 8%); left: calc(var(--x) - 30%); } }
 
@@ -168,6 +166,18 @@ em { font-style: italic; font-weight: 600; color: var(--crimson); }
 @media (max-width: 1100px) { .pillars { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 640px) { .pillars { grid-template-columns: 1fr; } }
 
+/* skills */
+.skills { padding: 4vh 0 12vh; }
+.skill-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 22px; margin-top: 40px; }
+.skill { grid-column: span 2; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 26px 28px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+.skill:nth-child(4), .skill:nth-child(5) { grid-column: span 3; }
+.skill::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 6px; background: var(--bg); }
+.skill h3 { font-size: 1.25rem; margin: 4px 0 16px; }
+.skill ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.skill li { background: var(--bg); color: var(--ink); font-size: .88rem; font-weight: 500; padding: 6px 12px; border-radius: 999px; }
+@media (max-width: 1000px) { .skill-grid { grid-template-columns: 1fr 1fr; } .skill, .skill:nth-child(4), .skill:nth-child(5) { grid-column: span 1; } }
+@media (max-width: 640px) { .skill-grid { grid-template-columns: 1fr; } }
+
 /* ── work: pinned horizontal gallery ──────────────────────── */
 .work { position: relative; height: 600vh; }
 .work-pin { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: 4vh; }
@@ -194,8 +204,6 @@ em { font-style: italic; font-weight: 600; color: var(--crimson); }
 .stat { display: flex; align-items: baseline; gap: 12px; margin: 18px 0; padding: 14px 16px; border-radius: 16px; background: var(--paper); border: 1px solid var(--line); }
 .stat b { font: 700 2rem/1 var(--serif); color: var(--ink); white-space: nowrap; }
 .stat span { font-size: .92rem; color: var(--ink-soft); line-height: 1.4; }
-.short { font-size: .92rem; border-left: 3px solid var(--crimson); padding-left: 12px; color: var(--ink) !important; }
-.short strong { color: var(--crimson); }
 .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .links a { font: 600 .86rem var(--sans); text-decoration: none; padding: 9px 15px; border-radius: 999px; border: 1.5px solid var(--ink); }
 .links a:first-child { background: var(--ink); color: var(--paper); }
@@ -236,7 +244,6 @@ em { font-style: italic; font-weight: 600; color: var(--crimson); }
 .receipt .what { color: var(--ink-soft); margin: 0 0 14px; font-family: var(--sans); font-size: .92rem; }
 .receipt .src { display: block; border-top: 1px dashed var(--ink-faint); padding-top: 12px; margin-top: 12px; word-break: break-all; }
 .receipt .src a { color: var(--emerald); }
-.receipt .catch { color: var(--crimson); margin: 12px 0 0; font-family: var(--sans); font-size: .9rem; }
 .receipt .barcode { height: 30px; margin-top: 16px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 5px, transparent 5px 9px, var(--ink) 9px 12px, transparent 12px 14px); opacity: .8; }
 
 
@@ -268,7 +275,6 @@ em { font-style: italic; font-weight: 600; color: var(--crimson); }
 .contact-art svg { width: 100%; max-width: 360px; }
 .spin-slow { animation: spin 60s linear infinite; transform-origin: 50% 50%; }
 @keyframes spin { to { transform: rotate(360deg); } }
-.urdu-name { position: absolute; margin: 0; font: 500 clamp(2rem, 4vw, 3.2rem)/2.2 var(--urdu); color: var(--ink); background: #fff; box-shadow: 0 10px 30px -12px rgba(46,42,71,.4); padding: 0 22px; border-radius: 999px; }
 .contact-copy p { color: var(--ink-soft); }
 .contact-links { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0; }
 .credits { font-size: .88rem; border-top: 1px dashed var(--line); padding-top: 18px; }
