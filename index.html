@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Munaza Tariq · AI for messy, real-life data</title>
+<meta name="description" content="Munaza Tariq builds AI for messy, real-life data: Urdu scam detection, retail analytics and agents that check their own work. Every number links to its source.">
+<meta name="author" content="Munaza Tariq">
+<meta name="theme-color" content="#FBF6EC">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Munaza Tariq · AI for messy, real-life data">
+<meta property="og:description" content="Scam detection for Pakistani text, customer analytics for online shops, and agents that check their own work. Every number links to its source.">
+<meta property="og:image" content="https://munazat.github.io/assets/og.png">
+<meta property="og:url" content="https://munazat.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..800,50&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Noto+Nastaliq+Urdu:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js"}}</script>
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<a class="skip" href="#work">Skip to projects</a>
+
+<div class="progress" aria-hidden="true"><span></span></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Munaza Tariq, back to top">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#rosette"/></svg>
+    <span>Munaza Tariq</span>
+  </a>
+  <nav aria-label="Sections">
+    <a href="#work">Work</a>
+    <a href="#numbers">Numbers</a>
+    <a href="#scanner">Try it</a>
+    <a href="#more">More</a>
+    <a href="#contact" class="nav-cta">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- ═══════════ HERO: noise becomes signal ═══════════ -->
+<section class="hero" id="hero" aria-label="Introduction">
+  <div class="hero-pin">
+    <canvas id="bloom" aria-hidden="true"></canvas>
+    <svg class="hero-fallback" viewBox="0 0 220 220" aria-hidden="true"><use href="#rosette-big"/></svg>
+
+    <div class="noise-tags" aria-hidden="true">
+      <span style="--x:58%;--y:16%;--d:.1">f33</span>
+      <span style="--x:74%;--y:30%;--d:.25">j0b availabl3</span>
+      <span style="--x:86%;--y:58%;--d:.4">Rs 1,200.00</span>
+      <span style="--x:62%;--y:78%;--d:.15">#VALUE!</span>
+      <span style="--x:91%;--y:14%;--d:.3">N/A</span>
+      <span style="--x:52%;--y:52%;--d:.5">kya haal hai</span>
+      <span style="--x:70%;--y:90%;--d:.35">03/04/11?</span>
+      <span style="--x:94%;--y:80%;--d:.2">s e n d  f e e</span>
+      <span class="urdu" style="--x:80%;--y:44%;--d:.45">فیس بھیجو</span>
+    </div>
+
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="dot"></span> AI engineer · Islamabad, Pakistan</p>
+      <h1>
+        <span class="line">I build AI for</span>
+        <span class="line"><em>messy,</em> real-life</span>
+        <span class="line">data.</span>
+      </h1>
+      <p class="lede">Shops export broken files. People type in three languages at once. Scammers write <code>f33</code> instead of <code>fee</code>. I build tools that cope with that, and I publish where they fail too.</p>
+      <div class="hero-actions">
+        <a class="btn btn-ink" href="#work">See the work</a>
+        <a class="btn btn-ghost" href="https://stake-to-bloom.munaxa-tm.workers.dev/demo" target="_blank" rel="noopener">Try BloomStake live ↗</a>
+      </div>
+      <p class="scroll-cue" aria-hidden="true"><span></span> Scroll to bring order to the noise</p>
+    </div>
+
+    <p class="hero-state" aria-hidden="true"><span class="s-noise">noise</span><span class="s-arrow">→</span><span class="s-signal">signal</span></p>
+  </div>
+</section>
+
+<!-- ═══════════ What I do ═══════════ -->
+<section class="intro wrap" aria-label="What I work on">
+  <div class="parallax-deco" aria-hidden="true">
+    <svg class="deco d1" data-depth="0.25" viewBox="0 0 220 220"><use href="#rosette-big"/></svg>
+    <svg class="deco d2" data-depth="-0.18" viewBox="0 0 40 40"><use href="#diamond"/></svg>
+    <svg class="deco d3" data-depth="0.4" viewBox="0 0 40 40"><use href="#flower6"/></svg>
+  </div>
+  <p class="kicker reveal">Three kinds of mess, three tools</p>
+  <div class="pillars">
+    <article class="pillar reveal">
+      <span class="pill-num">01</span>
+      <h2>Text people actually type</h2>
+      <p>Roman Urdu, Urdu script and English in one message, often disguised on purpose. <a href="https://github.com/munazat/UrduStack">UrduStack</a> catches scams and abuse in it and shows which words drove the score.</p>
+    </article>
+    <article class="pillar reveal">
+      <span class="pill-num">02</span>
+      <h2>Exports that don't add up</h2>
+      <p>Blank order fields, refunds on old orders, prices written as text. The <a href="https://github.com/munazat/Ecommerce-Intelligence-Hub">Intelligence Hub</a> reads a real shop's export and says who is leaving and who is worth a message.</p>
+    </article>
+    <article class="pillar reveal">
+      <span class="pill-num">03</span>
+      <h2>Agents that check themselves</h2>
+      <p>An AI that fixes a website should prove the fix worked. The <a href="https://github.com/munazat/Autonomous-WCAG-Accessibility-Audit-Agent">Accessibility Agent</a> writes a repair, applies it, then measures it again.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ═══════════ Projects: pinned horizontal gallery ═══════════ -->
+<section class="work" id="work" aria-labelledby="work-title">
+  <div class="work-pin">
+    <div class="work-head wrap">
+      <p class="kicker">Selected work</p>
+      <h2 id="work-title">Six projects, each with<br>a number <em>and</em> a weakness.</h2>
+      <p class="work-count" aria-hidden="true"><span id="work-index">01</span> / 06</p>
+    </div>
+    <div class="track" id="track"></div>
+  </div>
+</section>
+
+<!-- ═══════════ Numbers: receipts ═══════════ -->
+<section class="numbers wrap" id="numbers" aria-labelledby="numbers-title">
+  <div class="parallax-deco" aria-hidden="true">
+    <svg class="deco d4" data-depth="0.3" viewBox="0 0 40 40"><use href="#flower6"/></svg>
+    <svg class="deco d5" data-depth="-0.25" viewBox="0 0 220 220"><use href="#rosette-big"/></svg>
+  </div>
+  <p class="kicker reveal">Check my numbers</p>
+  <h2 id="numbers-title" class="reveal">Every claim comes<br>with a <em>receipt.</em></h2>
+  <p class="section-lede reveal">Each result links to the file it comes from. The red line is what I would tell you in a meeting anyway.</p>
+  <div class="receipts" id="receipts"></div>
+</section>
+
+<!-- ═══════════ Scanner: recorded results replay ═══════════ -->
+<section class="scanner" id="scanner" aria-labelledby="scanner-title">
+  <div class="wrap scanner-grid">
+    <div class="scanner-copy">
+      <p class="kicker reveal">Try it</p>
+      <h2 id="scanner-title" class="reveal">Two detectors.<br>The <em>louder</em> one wins.</h2>
+      <p class="reveal">UrduStack runs a fine-tuned XLM-RoBERTa model and a rule layer side by side, and keeps the higher score. Pick a message to see how each one scored it.</p>
+      <p class="fineprint reveal">These are recorded results from UrduStack's adversarial test file, <a href="https://github.com/munazat/UrduStack/blob/main/tests/adversarial_results_model.csv">tests/adversarial_results_model.csv</a>, replayed here. Nothing is scored live in your browser. The three abuse cases in that file are left out of this page.</p>
+    </div>
+    <div class="console reveal" role="region" aria-label="Recorded scam scores">
+      <div class="console-bar"><span></span><span></span><span></span><p>urdustack · recorded run, threshold 0.4</p></div>
+      <div class="chips" id="chips" role="tablist" aria-label="Test messages"></div>
+      <div class="readout" aria-live="polite">
+        <p class="msg" id="msg">&nbsp;</p>
+        <div class="meter"><label>Model (XLM-R + LoRA)</label><div class="bar"><i id="bar-model"></i></div><b id="val-model">0.00</b></div>
+        <div class="meter"><label>Rule layer</label><div class="bar"><i id="bar-rules"></i></div><b id="val-rules">0.00</b></div>
+        <div class="meter final"><label>Final = higher of the two</label><div class="bar"><i id="bar-final"></i></div><b id="val-final">0.00</b></div>
+        <p class="verdict" id="verdict">&nbsp;</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ More work ═══════════ -->
+<section class="more wrap" id="more" aria-labelledby="more-title">
+  <p class="kicker reveal">More work</p>
+  <h2 id="more-title" class="reveal">Coursework I'd still<br>show <em>a client.</em></h2>
+  <div class="more-grid" id="more-grid"></div>
+</section>
+
+<!-- ═══════════ Tools marquee ═══════════ -->
+<section class="tools" aria-label="Tools I use most">
+  <div class="marquee" data-speed="-0.35"><div class="marquee-inner" id="m1"></div></div>
+  <div class="marquee alt" data-speed="0.35"><div class="marquee-inner" id="m2"></div></div>
+</section>
+
+<!-- ═══════════ About + contact ═══════════ -->
+<section class="contact wrap" id="contact" aria-labelledby="contact-title">
+  <div class="contact-card reveal">
+    <div class="contact-art" aria-hidden="true">
+      <svg viewBox="0 0 220 220" class="spin-slow"><use href="#rosette-big"/></svg>
+      <p class="urdu-name" lang="ur">منزہ</p>
+    </div>
+    <div class="contact-copy">
+      <p class="kicker">Say hello</p>
+      <h2 id="contact-title">Have messy data?<br><em>Let's talk.</em></h2>
+      <p>I'm open to AI and data roles and freelance work, especially where the data is untidy and the result has to hold up in front of a client.</p>
+      <div class="contact-links">
+        <a class="btn btn-ink" href="mailto:munaxa.tm@gmail.com">munaxa.tm@gmail.com</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/munaza-tariq-b3a392318/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn btn-ghost" href="https://github.com/munazat" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+      <p class="credits">Built with others: UrduStack and BloomStake with <a href="https://github.com/Shahoud867">Shahoud Shahid</a>, QissaGo with Dania Waseem and Wajeeha Khalid, the X-ray model with Amaim Anwar and Areeba Arshad, the drone simulator with Amaim Anwar, Dania Waseem and Taiba Tariq.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="truck-band" aria-hidden="true"></div>
+  <div class="wrap footer-row">
+    <p>© 2026 Munaza Tariq. Borders inspired by Pakistani truck art.</p>
+    <p><a href="https://github.com/munazat/munazat.github.io">Source of this site</a></p>
+  </div>
+</footer>
+
+<!-- ═══════════ Shared SVG symbols ═══════════ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="diamond" viewBox="0 0 40 40">
+      <path d="M20 2 38 20 20 38 2 20Z" fill="#FFB81C"/><path d="M20 9 31 20 20 31 9 20Z" fill="#D7263D"/><circle cx="20" cy="20" r="4" fill="#FFF4DC"/>
+    </symbol>
+    <symbol id="flower6" viewBox="0 0 40 40">
+      <g transform="translate(20 20)">
+        <ellipse cy="-10" rx="5" ry="8.5" fill="#FF5C8A"/><ellipse cy="-10" rx="5" ry="8.5" fill="#1BB5A6" transform="rotate(60)"/>
+        <ellipse cy="-10" rx="5" ry="8.5" fill="#FF5C8A" transform="rotate(120)"/><ellipse cy="-10" rx="5" ry="8.5" fill="#1BB5A6" transform="rotate(180)"/>
+        <ellipse cy="-10" rx="5" ry="8.5" fill="#FF5C8A" transform="rotate(240)"/><ellipse cy="-10" rx="5" ry="8.5" fill="#1BB5A6" transform="rotate(300)"/>
+        <circle r="6" fill="#FFB81C"/><circle r="2.6" fill="#D7263D"/>
+      </g>
+    </symbol>
+    <symbol id="rosette" viewBox="0 0 40 40">
+      <g transform="translate(20 20)">
+        <g fill="#0B5D46"><path id="pt" d="M0-6C6-10 5-17 0-19-5-17-6-10 0-6Z"/><use href="#pt" transform="rotate(45)"/><use href="#pt" transform="rotate(90)"/><use href="#pt" transform="rotate(135)"/><use href="#pt" transform="rotate(180)"/><use href="#pt" transform="rotate(225)"/><use href="#pt" transform="rotate(270)"/><use href="#pt" transform="rotate(315)"/></g>
+        <circle r="6.5" fill="#FFB81C"/><circle r="3" fill="#D7263D"/>
+      </g>
+    </symbol>
+    <symbol id="rosette-big" viewBox="-110 -110 220 220">
+      <g fill="#1BB5A6" fill-opacity=".9"><path id="pb1" d="M0-62C15-75 13-93 0-100-13-93-15-75 0-62Z"/></g>
+      <g id="ring1"></g>
+    </symbol>
+  </defs>
+</svg>
+</body>
+</html>
