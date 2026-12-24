@@ -9,7 +9,7 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 /* ───────────────────────── data ───────────────────────── */
 const PROJECTS = [
   {
-    card: "card-hub.svg", c: "#5B6FC4", tag: "Retail analytics · LightGBM, DuckDB, FastAPI",
+    card: "card-hub.svg", c: "#4A5DB5", tag: "Retail analytics · LightGBM, DuckDB, FastAPI",
     title: "Ecommerce Intelligence Hub",
     text: "Upload a shop's order export, confirm the totals match, and see every customer scored for churn risk and 90-day value, with a contact list that only includes people worth the cost of a message.",
     stat: ["0.77–1.11×", "predicted ÷ actual 90-day revenue on a second real shop it never saw, at 4 dates"],
@@ -17,7 +17,7 @@ const PROJECTS = [
     links: [["Code", GH + "Ecommerce-Intelligence-Hub"], ["Landing page", "https://munazat.github.io/Ecommerce-Intelligence-Hub/"], ["Sample brief (PDF)", GH + "Ecommerce-Intelligence-Hub/blob/main/reports/executive_summary_reference.pdf"]],
   },
   {
-    card: "card-urdustack.svg", c: "#B4466B", tag: "NLP · XLM-RoBERTa, LoRA, FastAPI",
+    card: "card-urdustack.svg", c: "#9C3559", tag: "NLP · XLM-RoBERTa, LoRA, FastAPI",
     title: "UrduStack",
     text: "Scores a message for scams or abuse in Roman Urdu, Urdu script and English, even when the words are disguised, and shows which phrases drove the score. A 4.5 MB adapter on an open model, no paid API.",
     stat: ["89.7%", "of 107 hand-written messages scored correctly (96 / 107), recall 82.2%"],
@@ -25,7 +25,7 @@ const PROJECTS = [
     links: [["Code", GH + "UrduStack"], ["Technical report (PDF)", GH + "UrduStack/blob/main/docs/report/UrduStack_Technical_Report.pdf"]],
   },
   {
-    card: "card-bloomstake.svg", c: "#2F8F6A", tag: "Full-stack · React, Supabase, Gemini, PayPal",
+    card: "card-bloomstake.svg", c: "#1F7051", tag: "Full-stack · React, Supabase, Gemini, PayPal",
     title: "BloomStake",
     text: "Bet on your own habit for seven days. Upload proof each day: Gemini reads it, fixed rules decide, and a garden grows. The AI has no tools and no access to money.",
     stat: ["90 s", "guided demo with simulated players, no sign-up and no PayPal account needed"],
@@ -33,7 +33,7 @@ const PROJECTS = [
     links: [["Live demo", "https://stake-to-bloom.munaxa-tm.workers.dev/demo"], ["Audit page", "https://stake-to-bloom.munaxa-tm.workers.dev/audit"], ["Code", GH + "Stake-To-Bloom"]],
   },
   {
-    card: "card-wcag.svg", c: "#A5691A", tag: "Agents · LangGraph, Gemini, Playwright",
+    card: "card-wcag.svg", c: "#8A5510", tag: "Agents · LangGraph, Gemini, Playwright",
     title: "Accessibility Agent",
     text: "Crawls a website, finds what blocks screen-reader, keyboard and low-vision users, writes a fix, applies it in a real browser, then measures it again before keeping it.",
     stat: ["4.5 : 1", "contrast reached by calculation, not by guessing; a failed fix goes back for up to 3 retries"],
@@ -41,7 +41,7 @@ const PROJECTS = [
     links: [["Code", GH + "Autonomous-WCAG-Accessibility-Audit-Agent"]],
   },
   {
-    card: "card-congest.svg", c: "#7C6BC4", tag: "Networking · Mininet, scikit-learn",
+    card: "card-congest.svg", c: "#5E4BB0", tag: "Networking · Mininet, scikit-learn",
     title: "CongestAgent",
     text: "Tells a jammed network link from a lossy one using live telemetry, and moves traffic to a free path only when moving helps.",
     stat: ["295 → 45 ms", "mean round-trip time, static path against CongestAgent, 3 lab trials; switch in about 2.4 s"],
@@ -49,7 +49,7 @@ const PROJECTS = [
     links: [["Code", GH + "CongestAgent"], ["Trial results", GH + "CongestAgent/blob/main/results/repeat_trials/repeat_trials_summary.json"]],
   },
   {
-    card: "card-pneumonia.svg", c: "#3F8B95", tag: "Medical imaging · PyTorch, Vision Transformer",
+    card: "card-pneumonia.svg", c: "#2A6F78", tag: "Medical imaging · PyTorch, Vision Transformer",
     title: "Pneumonia X-ray model",
     text: "A Vision Transformer that flags pneumonia on chest X-rays while training only its last two blocks: about 14 million weights instead of 86 million.",
     stat: ["94.9%", "of pneumonia cases caught on the 624-image test set (370 / 390)"],
