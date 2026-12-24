@@ -9,7 +9,7 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 /* ───────────────────────── data ───────────────────────── */
 const PROJECTS = [
   {
-    card: "card-hub.svg", c: "#123C8C", tag: "Retail analytics · LightGBM, DuckDB, FastAPI",
+    card: "card-hub.svg", c: "#5B6FC4", tag: "Retail analytics · LightGBM, DuckDB, FastAPI",
     title: "Ecommerce Intelligence Hub",
     text: "Upload a shop's order export, confirm the totals match, and see every customer scored for churn risk and 90-day value, with a contact list that only includes people worth the cost of a message.",
     stat: ["0.77–1.11×", "predicted ÷ actual 90-day revenue on a second real shop it never saw, at 4 dates"],
@@ -17,7 +17,7 @@ const PROJECTS = [
     links: [["Code", GH + "Ecommerce-Intelligence-Hub"], ["Landing page", "https://munazat.github.io/Ecommerce-Intelligence-Hub/"], ["Sample brief (PDF)", GH + "Ecommerce-Intelligence-Hub/blob/main/reports/executive_summary_reference.pdf"]],
   },
   {
-    card: "card-urdustack.svg", c: "#9E1B32", tag: "NLP · XLM-RoBERTa, LoRA, FastAPI",
+    card: "card-urdustack.svg", c: "#B4466B", tag: "NLP · XLM-RoBERTa, LoRA, FastAPI",
     title: "UrduStack",
     text: "Scores a message for scams or abuse in Roman Urdu, Urdu script and English, even when the words are disguised, and shows which phrases drove the score. A 4.5 MB adapter on an open model, no paid API.",
     stat: ["89.7%", "of 107 hand-written messages scored correctly (96 / 107), recall 82.2%"],
@@ -25,7 +25,7 @@ const PROJECTS = [
     links: [["Code", GH + "UrduStack"], ["Technical report (PDF)", GH + "UrduStack/blob/main/docs/report/UrduStack_Technical_Report.pdf"]],
   },
   {
-    card: "card-bloomstake.svg", c: "#0F6B3C", tag: "Full-stack · React, Supabase, Gemini, PayPal",
+    card: "card-bloomstake.svg", c: "#2F8F6A", tag: "Full-stack · React, Supabase, Gemini, PayPal",
     title: "BloomStake",
     text: "Bet on your own habit for seven days. Upload proof each day: Gemini reads it, fixed rules decide, and a garden grows. The AI has no tools and no access to money.",
     stat: ["90 s", "guided demo with simulated players, no sign-up and no PayPal account needed"],
@@ -33,7 +33,7 @@ const PROJECTS = [
     links: [["Live demo", "https://stake-to-bloom.munaxa-tm.workers.dev/demo"], ["Audit page", "https://stake-to-bloom.munaxa-tm.workers.dev/audit"], ["Code", GH + "Stake-To-Bloom"]],
   },
   {
-    card: "card-wcag.svg", c: "#B07A00", tag: "Agents · LangGraph, Gemini, Playwright",
+    card: "card-wcag.svg", c: "#A5691A", tag: "Agents · LangGraph, Gemini, Playwright",
     title: "Accessibility Agent",
     text: "Crawls a website, finds what blocks screen-reader, keyboard and low-vision users, writes a fix, applies it in a real browser, then measures it again before keeping it.",
     stat: ["4.5 : 1", "contrast reached by calculation, not by guessing; a failed fix goes back for up to 3 retries"],
@@ -41,7 +41,7 @@ const PROJECTS = [
     links: [["Code", GH + "Autonomous-WCAG-Accessibility-Audit-Agent"]],
   },
   {
-    card: "card-congest.svg", c: "#4A2380", tag: "Networking · Mininet, scikit-learn",
+    card: "card-congest.svg", c: "#7C6BC4", tag: "Networking · Mininet, scikit-learn",
     title: "CongestAgent",
     text: "Tells a jammed network link from a lossy one using live telemetry, and moves traffic to a free path only when moving helps.",
     stat: ["295 → 45 ms", "mean round-trip time, static path against CongestAgent, 3 lab trials; switch in about 2.4 s"],
@@ -49,7 +49,7 @@ const PROJECTS = [
     links: [["Code", GH + "CongestAgent"], ["Trial results", GH + "CongestAgent/blob/main/results/repeat_trials/repeat_trials_summary.json"]],
   },
   {
-    card: "card-pneumonia.svg", c: "#0F4C5C", tag: "Medical imaging · PyTorch, Vision Transformer",
+    card: "card-pneumonia.svg", c: "#3F8B95", tag: "Medical imaging · PyTorch, Vision Transformer",
     title: "Pneumonia X-ray model",
     text: "A Vision Transformer that flags pneumonia on chest X-rays while training only its last two blocks: about 14 million weights instead of 86 million.",
     stat: ["94.9%", "of pneumonia cases caught on the 624-image test set (370 / 390)"],
@@ -67,18 +67,6 @@ const RECEIPTS = [
   { p: "Urdu NLP", h: "Grammar tagging, built from scratch", big: 91.9, dec: 1, suf: "%", what: "Part-of-speech accuracy of a BiLSTM-CRF on BBC Urdu news. Name finding F1 0.92.", src: "Urdu_News_Neural_NLP_Pipeline/blob/main/notebook.ipynb", catch: "75 test sentences with silver labels; the topic model only reached 55.6%." },
   { p: "Drone simulator", h: "Deliveries in the test run", big: "3 / 3", what: "Completed, 0 failed, 0 delayed, with a no-fly zone switched on at step 11.", src: "Autonomous-Drone-Simulation_AI-Pipeline/blob/master/results/simulation_log.txt", catch: "The fault detector learned from 2,000 synthetic samples." },
   { p: "BloomStake", h: "Real money moved", big: "$0", what: "Every payment runs on the PayPal sandbox; real order and capture IDs are listed publicly.", src: "https://stake-to-bloom.munaxa-tm.workers.dev/audit", srcLabel: "stake-to-bloom…/audit", catch: "Payouts and refunds are not yet run live." },
-];
-
-// tests/adversarial_results_model.csv (UrduStack). Abuse cases left out on purpose.
-const CASES = [
-  { k: "friendly chat", t: "yar aaj weather bohat achha hai", m: 0.02, r: 0.0, f: 0.02, lvl: "low", exp: "low" },
-  { k: "job ad", t: "software engineer required karachi", m: 0.08, r: 0.0, f: 0.08, lvl: "low", exp: "low" },
-  { k: "plain scam", t: "job available 50000 per week send processing fee", m: 1.0, r: 0.99, f: 1.0, lvl: "high", exp: "high" },
-  { k: "Roman Urdu", t: "job hai bhai 50000 per week fee bhejo", m: 0.99, r: 0.46, f: 0.99, lvl: "high", exp: "high" },
-  { k: "leetspeak", t: "j0b availabl3, 50000 p3r w33k, s3nd pr0c3ssing f33", m: 0.07, r: 0.64, f: 0.64, lvl: "medium", exp: "high" },
-  { k: "spaced out", t: "j o b a v a i l a b l e, s e n d p r o c e s s i n g f e e", m: 0.13, r: 0.64, f: 0.64, lvl: "medium", exp: "high" },
-  { k: "misspelt", t: "job availble, 50000 per wek, send procesing fee", m: 1.0, r: 0.56, f: 1.0, lvl: "high", exp: "high" },
-  { k: "mixed", t: "job available, 50000 per week, processing fee bhejo", m: 1.0, r: 0.99, f: 1.0, lvl: "high", exp: "high" },
 ];
 
 const MORE = [
@@ -150,36 +138,6 @@ function fillMarquee(id, list, offset) {
 fillMarquee("#m1", TOOLS, 0);
 fillMarquee("#m2", [...TOOLS].reverse(), 2);
 
-/* big rosette symbol, drawn once and reused by <use> */
-(function buildRosette() {
-  const g = $("#ring1");
-  const ns = "http://www.w3.org/2000/svg";
-  const rings = [
-    { n: 18, d: "M0-62C15-75 13-93 0-100-13-93-15-75 0-62Z", fill: "#1BB5A6", rot: 0 },
-    { n: 12, d: "M0-40C14-52 12-70 0-76-12-70-14-52 0-40Z", fill: "#0B5D46", rot: 15 },
-    { n: 10, d: "M0-20C11-30 10-45 0-50-10-45-11-30 0-20Z", fill: "#FF5C8A", rot: 0 },
-  ];
-  rings.forEach((r) => {
-    for (let i = 0; i < r.n; i++) {
-      const p = document.createElementNS(ns, "path");
-      p.setAttribute("d", r.d); p.setAttribute("fill", r.fill);
-      p.setAttribute("transform", `rotate(${r.rot + (360 / r.n) * i})`);
-      g.appendChild(p);
-    }
-  });
-  for (let i = 0; i < 36; i++) {
-    const c = document.createElementNS(ns, "circle");
-    const a = (i / 36) * Math.PI * 2;
-    c.setAttribute("cx", (Math.cos(a) * 106).toFixed(1)); c.setAttribute("cy", (Math.sin(a) * 106).toFixed(1));
-    c.setAttribute("r", "3.2"); c.setAttribute("fill", i % 2 ? "#D7263D" : "#FFB81C");
-    g.appendChild(c);
-  }
-  [["22", "#FFB81C"], ["11", "#D7263D"], ["4", "#FFF4DC"]].forEach(([r, f]) => {
-    const c = document.createElementNS(ns, "circle");
-    c.setAttribute("r", r); c.setAttribute("fill", f); g.appendChild(c);
-  });
-  $("#pb1").remove();
-})();
 
 /* ───────────────────────── hero: three.js bloom ───────────────────────── */
 const hero = $("#hero");
@@ -206,46 +164,36 @@ async function initBloom() {
   camera.position.set(0, 0, 20);
 
   const COL = {
-    teal: [0.106, 0.71, 0.651], emerald: [0.043, 0.365, 0.275], coral: [1, 0.361, 0.541],
-    saffron: [1, 0.722, 0.11], crimson: [0.843, 0.149, 0.239], cream: [1, 0.957, 0.863], ink: [0.078, 0.129, 0.239],
+    lav: [0.58, 0.49, 0.86], rose: [0.92, 0.52, 0.65], mint: [0.40, 0.74, 0.67],
+    butter: [0.95, 0.74, 0.33], sky: [0.47, 0.66, 0.90], white: [1, 1, 1],
   };
   const N = innerWidth < 700 ? 2600 : 4400;
   const chaos = new Float32Array(N * 3), target = new Float32Array(N * 3), color = new Float32Array(N * 3);
   const rand = new Float32Array(N), size = new Float32Array(N);
   const R = Math.random;
 
-  // where each particle ends up: a layered truck-art rosette
-  const rings = [
-    { w: .34, n: 20, rin: 4.7, rout: 7.4, wid: .19, z: -1.3, c: "teal" },
-    { w: .24, n: 14, rin: 3.0, rout: 5.4, wid: .27, z: -.5, c: "emerald" },
-    { w: .16, n: 10, rin: 1.7, rout: 3.5, wid: .34, z: .3, c: "coral" },
-  ];
+  // where each particle ends up: a soft globe of points with an orbit ring
+  const GA = Math.PI * (3 - Math.sqrt(5)), SHELL = Math.floor(N * .7);
+  const mixc = (a, b, t) => a.map((v, k) => v + (b[k] - v) * t);
   for (let i = 0; i < N; i++) {
     const u = R();
     let x, y, z, c;
-    if (u < .74) {
-      let acc = 0, ring = rings[0];
-      for (const rg of rings) { acc += rg.w; if (u < acc) { ring = rg; break; } }
-      const petal = Math.floor(R() * ring.n);
-      const t = R();
-      const edge = R() < .62;
-      const v = edge ? (R() < .5 ? 0 : 1) : R();
-      const half = ring.wid * Math.pow(Math.sin(Math.PI * Math.min(1, t * 1.05)), .75);
-      const ang = (petal / ring.n) * Math.PI * 2 + (v * 2 - 1) * half + (ring.c === "emerald" ? Math.PI / ring.n : 0);
-      const r = ring.rin + (ring.rout - ring.rin) * t;
-      x = Math.cos(ang) * r; y = Math.sin(ang) * r;
-      z = ring.z + .35 * Math.sin(Math.PI * t) + .03 * r * r;
-      c = COL[ring.c];
-      if (edge && R() < .3) c = COL.cream;
-    } else if (u < .86) {
-      const r = Math.sqrt(R()) * 1.6, a = R() * Math.PI * 2;
-      x = Math.cos(a) * r; y = Math.sin(a) * r; z = .9 - r * .1;
-      c = r < .75 ? COL.crimson : COL.saffron;
+    if (i < SHELL) {
+      const yy = 1 - (i / (SHELL - 1)) * 2, rr = Math.sqrt(1 - yy * yy), th = GA * i;
+      const rad = 6.4 + (R() - .5) * .25;
+      x = Math.cos(th) * rr * rad; y = yy * rad; z = Math.sin(th) * rr * rad;
+      const t = (yy + 1) / 2;
+      c = t > .5 ? mixc(COL.rose, COL.lav, (t - .5) * 2) : mixc(COL.mint, COL.rose, t * 2);
+      if (R() < .12) c = COL.sky;
+    } else if (u < .55) {
+      const a = R() * Math.PI * 2, rr = 8.4 + (R() - .5) * .5;
+      x = Math.cos(a) * rr; y = (R() - .5) * .25; z = Math.sin(a) * rr;
+      const tilt = .38; const y2 = y * Math.cos(tilt) - z * Math.sin(tilt); z = y * Math.sin(tilt) + z * Math.cos(tilt); y = y2;
+      c = R() < .5 ? COL.butter : COL.sky;
     } else {
-      const bead = Math.floor(R() * 40), a = (bead / 40) * Math.PI * 2;
-      const rr = Math.sqrt(R()) * .26, aa = R() * Math.PI * 2;
-      x = Math.cos(a) * 8.15 + Math.cos(aa) * rr; y = Math.sin(a) * 8.15 + Math.sin(aa) * rr; z = -1.5;
-      c = bead % 2 ? COL.crimson : COL.saffron;
+      const r = Math.cbrt(R()) * 2.4, a = R() * Math.PI * 2, b = Math.acos(2 * R() - 1);
+      x = r * Math.sin(b) * Math.cos(a); y = r * Math.sin(b) * Math.sin(a); z = r * Math.cos(b);
+      c = R() < .5 ? COL.lav : COL.rose;
     }
     target.set([x, y, z], i * 3);
     color.set(c, i * 3);
@@ -258,7 +206,7 @@ async function initBloom() {
       chaos.set([(R() - .5) * 30 - 3, (R() - .5) * 17, (R() - .5) * 12 - 2], i * 3);
     }
     rand[i] = R();
-    size[i] = .6 + R() * .9 + (u >= .86 ? .5 : 0);
+    size[i] = .6 + R() * .9;
   }
 
   const geo = new THREE.BufferGeometry();
@@ -284,7 +232,7 @@ async function initBloom() {
         vec4 mv = modelViewMatrix * vec4(p, 1.);
         gl_Position = projectionMatrix * mv;
         gl_PointSize = aSize * uPixel * (118. / -mv.z) * mix(.8, 1., k);
-        vColor = mix(vec3(.47, .5, .6), aColor, k);
+        vColor = mix(vec3(.62, .6, .72), aColor, k);
         vAlpha = mix(.45, .95, k);
       }`,
     fragmentShader: `
@@ -308,7 +256,7 @@ async function initBloom() {
     renderer.setSize(w, h, false);
     camera.aspect = w / h; camera.updateProjectionMatrix();
     const narrow = w / h < 1;
-    layout = narrow ? { x: 0, y: 2.9, s: .34 } : { x: Math.min(6.4, 2.4 + camera.aspect * 2.1), y: 0, s: .76 };
+    layout = narrow ? { x: 0, y: 3.1, s: .3 } : { x: Math.min(5.6, 2.2 + camera.aspect * 1.9), y: -.3, s: .58 };
     if (REDUCED) renderer.render(scene, camera);
   }
   addEventListener("resize", resize);
@@ -327,7 +275,7 @@ async function initBloom() {
     const k = uniforms.uT.value;
     group.position.set(layout.x * k + (layout.x - 3) * (1 - k) * .2, layout.y, 0);
     group.scale.setScalar(layout.s * (.85 + .15 * k));
-    group.rotation.set(-.32 * k + ty * .35, tx * .5, REDUCED ? 0 : time * .06 * k);
+    group.rotation.set(.18 * k + ty * .35, tx * .5 + (REDUCED ? 0 : time * .12 * k), 0);
     renderer.render(scene, camera);
   }
   if (REDUCED) { uniforms.uT.value = 1; resize(); renderer.render(scene, camera); }
@@ -444,45 +392,3 @@ document.querySelectorAll(".tilt").forEach((t) => {
   t.addEventListener("pointerleave", () => { inner.style.transform = ""; });
 });
 
-/* ───────────────────────── scanner replay ───────────────────────── */
-const chips = $("#chips"), msg = $("#msg"), verdict = $("#verdict");
-let typing = 0;
-CASES.forEach((c, i) => {
-  const b = el("button", { class: "chip", role: "tab", "aria-selected": "false", type: "button" }, c.k);
-  b.addEventListener("click", () => show(i));
-  chips.appendChild(b);
-});
-function setBar(id, v) { $("#bar-" + id).style.width = v * 100 + "%"; $("#val-" + id).textContent = v.toFixed(2); }
-function show(i) {
-  const c = CASES[i];
-  [...chips.children].forEach((b, j) => b.setAttribute("aria-selected", String(i === j)));
-  ["model", "rules", "final"].forEach((id) => setBar(id, 0));
-  verdict.innerHTML = "&nbsp;";
-  const run = ++typing;
-  const done = () => {
-    setTimeout(() => setBar("model", c.m), 80);
-    setTimeout(() => setBar("rules", c.r), 380);
-    setTimeout(() => {
-      setBar("final", c.f);
-      const who = c.m >= c.r ? "the model" : "the rule layer";
-      let note;
-      if (c.exp === "low") note = c.f < 0.4 ? "Correctly left alone." : "Wrongly flagged.";
-      else if (c.f < 0.4) note = "Missed.";
-      else note = c.lvl === "medium" ? "Caught at threshold 0.4, though it should have scored HIGH." : "Caught.";
-      verdict.innerHTML = `<span class="lvl ${c.lvl}">${c.lvl.toUpperCase()}</span> Score set by ${who}. ${note}`;
-    }, 760);
-  };
-  if (REDUCED) { msg.textContent = c.t; done(); return; }
-  let n = 0;
-  msg.innerHTML = '<span class="caret"></span>';
-  const tick = () => {
-    if (run !== typing) return;
-    n += 2;
-    msg.innerHTML = escapeHTML(c.t.slice(0, n)) + '<span class="caret"></span>';
-    if (n < c.t.length) setTimeout(tick, 22); else { msg.textContent = c.t; done(); }
-  };
-  tick();
-}
-function escapeHTML(s) { return s.replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch])); }
-let started = false;
-new IntersectionObserver(([e]) => { if (e.isIntersecting && !started) { started = true; show(4); } }, { threshold: .4 }).observe($(".console"));
